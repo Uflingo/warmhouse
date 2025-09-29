@@ -1,0 +1,45 @@
+
+Interface RegisterDeviceController {
+  +RegisterDeviceResponse register(RegisterDeviceRequest request)
+}
+
+Interface GetAllDevicesController {
+  +RegisterDeviceResponse register(String userId)
+}
+
+class DbAdapter {
+  +Int saveDevice(userId, deviceType, location)
+  +GetAllDeviceResponse getAllDevices(userId)
+}
+
+class RegisterDeviceRequest{
+  +String userId
+  +String deviceType
+  +String location
+}
+
+class GetAllDeviceResponse{
+  +String userId
+  +List<Device> devices
+}
+
+class RegisterDeviceResponse {
+  +long deviceId
+}
+
+class Device {
+  +String deviceType
+  +String location
+}
+
+RegisterDeviceController --> RegisterDeviceRequest : handle
+RegisterDeviceRequest --> DbAdapter : save
+DbAdapter --> RegisterDeviceResponse: response
+RegisterDeviceResponse --> RegisterDeviceController
+
+GetAllDevicesController -- DbAdapter : get
+DbAdapter --> GetAllDeviceResponse
+GetAllDeviceResponse --> GetAllDevicesController
+GetAllDeviceResponse "1" -- "0..*" Device : has
+
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+!include ../C4_Component.puml
+
+Container(api, "System API", "SystemApi")
+
+ContainerDb(db, database, "Relative DB", "Stores device data")
+
+Container_Boundary(registrar_service, "registrar") {
+    Component(register, "Register device controller", "Creates new devices and updates/deletes existing devices")
+    Component(viewer, "View devices controller", "Gets all devices by user id")
+    Component(adapter, "DbAdapter", "Converts data from web request to db parameters and vice versa")
+}
+
+Rel(api, register, "Save/delete device", "http")
+Rel(register, adapter, "Save/delete device")
+
+Rel(api, viewer, "Get all user devices", "http")
+Rel(viewer, adapter, "Get all user devices")
+
+Rel(adapter, db, "Get all user devices", "sql")
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!include ../C4_Component.puml
+
+Container(api, "System API", "SystemApi")
+
+ContainerDb(db, database, "Relative DB", "Stores device data")
+
+Container_Ext(sensor, "sensor")
+
+Container_Boundary(warmhouse_service, "Warm house") {
+    Component(viewer, "Temp viewer", "View current temperature")
+    Component(setter, "Temp setter", "Sets temperature for user house")
+    Component(adapter, "DbAdapter", "Converts data from web request to db parameters and vice versa")
+}
+
+Rel(api, viewer, "Get current temperature for user", "http")
+Rel(viewer, adapter, "Get device info")
+Rel(viewer, sensor, "Get temperature info")
+
+Rel(api, setter, "Get all user devices", "http")
+Rel(setter, adapter, "Get all user devices")
+Rel(setter, sensor, "Set temperature")
+
+
+Rel(adapter, db, "Get devices info", "sql")
+@enduml

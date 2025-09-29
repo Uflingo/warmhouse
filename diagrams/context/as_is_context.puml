@@ -1,0 +1,17 @@
+@startuml
+!include ../C4_Context.puml
+Person(customer, "Customer")
+Person(admin, "Admin")
+
+System_Boundary(system_warmhouse, "Warm house") {
+    System(warmhouse, "Warm house", $descr="Provides a user interface")
+    SystemDb(db, database, "Stores sensors data")
+}
+
+System_Ext(sensor, sensor)
+
+Rel(customer, warmhouse, "Set/Get temp", "http")
+Rel(admin, warmhouse, "Creates new sensors", "http")
+Rel(warmhouse, db, "Reads/Writes", "sql")
+Rel(warmhouse, sensor, "Set/Get temp", "http")
+@enduml

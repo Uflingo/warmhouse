@@ -1,0 +1,22 @@
+@startuml
+object User {
+    +String userId
+    +String address
+}
+
+object Device {
+    +long id
+    +String location
+}
+
+enum DeviceType {
+    +Temperature
+    +Light
+    +CCTV
+    +Garage
+}
+
+Device "1" --> "1" DeviceType : includes
+User "1" --> "0..*" Device : has
+
+@enduml
