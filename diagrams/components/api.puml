@@ -1,0 +1,39 @@
+@startuml
+!include ../C4_Component.puml
+
+Container(web_app, "Web application", "Smart house UI")
+Container(auth, "Auth service", "Auth user")
+Container(registrar, "Device registrar", "Register new and get info about existing devices")
+Container(warmhouse, "Warm house", "Gives info and sets temp")
+Container(light, "Light house", "Switch on/off lights")
+Container(gates, "Gates", "Open/close gates")
+Container(cctv, "CCTV", "Connect to house cctv")
+
+Container_Boundary(api_service, "api") {
+    Component(controller, "Common controller", "Handles all allowed requests")
+    Component(registrar_api, "Registrar handler", "Handles registrar requests")
+    Component(warmhouse_api, "Warmhouse handler", "Handles warmhouse requests")
+    Component(light_api, "Light handler", "Handles light requests")
+    Component(gates_api, "Gates handler", "Handles gates requests")
+    Component(cctv_api, "CCTV handler", "Handles cctv requests")
+    Component(auth_api, "Auth user")
+}
+
+Rel(web_app, controller, "All requests", "http")
+Rel(controller, auth_api, "Auth user")
+
+Rel(controller, registrar_api, "Register actions")
+Rel(controller, warmhouse_api, "Warmhouse actions")
+Rel(controller, light_api, "Light actions")
+Rel(controller, gates_api, "Gates actions")
+Rel(controller, cctv_api, "CCTV actions")
+
+Rel(registrar_api, registrar, "Registrar requests")
+Rel(warmhouse_api, warmhouse,  "Warmhouse requests")
+Rel(light_api, light,  "Light requests")
+Rel(gates_api, gates, "Gates requests")
+Rel(cctv_api, cctv, "CCTV requests")
+
+Rel(auth_api, auth, "Auth user", "http")
+
+@enduml

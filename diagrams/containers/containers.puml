@@ -1,0 +1,48 @@
+@startuml
+!include ../C4_Container.puml
+
+Person(customer, "Customer")
+
+System_Boundary(smart_system, "Smart house") {
+    Container(web_app, "Web application", "Smart house UI")
+    Container(api, "System API", "SystemApi")
+    Container(auth, "Auth service", "Auth user")
+    Container(registrar, "Device registrar", "Register new and get info about existing devices")
+    Container(warmhouse, "Warm house", "Gives info and sets temp")
+    Container(light, "Light house", "Switch on/off lights")
+    Container(gates, "Gates", "Open/close gates")
+    Container(cctv, "CCTV", "Connect to house cctv")
+    ContainerDb(db, database, "Relative DB", "Stores device data")
+}
+
+System_Ext(temp_sensor, "Temp sensor")
+System_Ext(light_sensor, "Light sensor")
+System_Ext(gates_sensor, "Gates sensor")
+System_Ext(cctv_sensor, "CCTV")
+
+Rel(customer, web_app, "Use UI", "http")
+Rel(web_app, api, "Use API", "http")
+Rel(api, auth, "Auth user", "http")
+
+Rel(api, registrar, "Register device", "http")
+Rel(registrar, db, "Reads/Writes", "sql")
+
+Rel(api, warmhouse, "Set/Get temp", "http")
+Rel(warmhouse, db, "Gets temp devices info", "sql")
+Rel(warmhouse, temp_sensor, "Set/Get temp", "http")
+
+Rel(api, light, "Switch on/off lights", "http")
+Rel(light, db, "Gets light devices info", "sql")
+Rel(light, light_sensor, "Switch on/off lights", "http")
+
+Rel(api, gates, "Open/close gates command", "http")
+Rel(gates, db, "Gets gates info", "sql")
+Rel(gates, gates_sensor, "Open/close gates", "http")
+
+Rel(api, cctv, "Connect to house cctv", "http")
+Rel(cctv, db, "Gets gates info", "sql")
+Rel(cctv, cctv_sensor, "Open/close gates", "SRT")
+
+Rel(auth, db, "Stores user auth info", "sql")
+
+@enduml
